@@ -2,16 +2,17 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 
-df = pd.read_excel("../data/raw/dataset-uci.xlsx")
+from nf1.config import AGE_COLUMNS, DATA_RAW, SEED, TEST_SIZE
+
+df = pd.read_excel(DATA_RAW)
+
 
 def load_raw():
-
-    cols_age = ["Age of Mother", "Age of Father", "Age at First Diagnosis"]
-    cols_bin = [
+    AGES_BIN = [
         col for col in df.columns
-        if col not in cols_age + ["Case Type", "Unnamed: 0"]
+        if col not in AGE_COLUMNS + ["Case Type", "Unnamed: 0"]
     ]
-    return cols_age, cols_bin
+    return AGE_COLUMNS, AGES_BIN
 
 # Case Type est déjà codée 0/1; on garde ces valeurs sans supposer leur signification.
 def clean():

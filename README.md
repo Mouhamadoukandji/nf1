@@ -23,13 +23,12 @@ data/raw/dataset-uci.xlsx
 ```
 
 ---
-
 ## Organisation du dépôt
 
 ```
 nf1/
-├── src/                     code commun, utilisé par les notebooks
-│   ├── config.py            noms des colonnes d'âge
+├── src/nf1/                 code commun (paquet Python)
+│   ├── config.py            chemins, graine (42), part du test (0,2), colonnes d'âge
 │   ├── data.py              chargement, X / y, découpage train / test (80 / 20)
 │   ├── preprocessing.py     imputation des âges (médiane) + standardisation
 │   └── evaluation.py        métriques et découpages de la validation croisée
@@ -39,31 +38,41 @@ nf1/
 │   ├── svm.ipynb                  SVM
 │   ├── random_forest.ipynb        forêt aléatoire
 │   └── comparaison_finale.ipynb   baselines, choix du modèle, évaluation sur le test
+├── tests/                   tests automatiques (pytest)
+├── data/raw/                données brutes (UCI)
 ├── results/                 scores de chaque modèle (fichiers .csv) et figures
-└── rapport/                 rapport final
+├── rapport/                 rapport final
+├── pyproject.toml           description du projet et liste des paquets
+├── uv.lock                  versions exactes des paquets
+└── .python-version          version de Python (3.12)
 ```
 
 ---
-
 ## Installation
 
-Python 3.13 (version fixée dans `.python-version`).
+Il faut [uv](https://docs.astral.sh/uv/). Ensuite, trois commandes :
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows : .venv\Scripts\activate
-pip install -r requirements.txt
+git clone https://github.com/Mouhamadoukandji/nf1.git
+cd nf1
+uv sync
 ```
 
----
+`uv sync` installe Python 3.12 et tous les paquets, aux versions exactes de `uv.lock`.
 
+---
 ## Lancer le projet
 
-Ouvrez les notebooks **depuis le dossier `notebooks/`** et exécutez-les **dans l'ordre** :
+Ouvrez les notebooks avec le kernel `.venv` créé par `uv sync`, et exécutez-les **dans l'ordre** :
 
 1. `logreg`, `svm`, `random_forest` : chaque notebook enregistre ses scores et son meilleur modèle dans `results/`.
 2. `comparaison_finale` : il relit ces scores, choisit le meilleur modèle et l'évalue une seule fois sur le jeu de test.
 
+Pour lancer les tests :
+
+```bash
+uv run pytest
+```
 ---
 
 ## Méthode, en bref
