@@ -1,13 +1,13 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from nf1.config import DATA_RAW, SEED, TEST_SIZE, cols_age
+from nf1.config import AGE_COLUMNS, DATA_RAW, SEED, TEST_SIZE
 
 df = pd.read_excel(DATA_RAW)
 
 cols_bin = [
     col for col in df.columns
-    if col not in cols_age + ["Case Type", "Unnamed: 0"]
+    if col not in AGE_COLUMNS + ["Case Type", "Unnamed: 0"]
 ]
 
 # Case Type est déjà codée 0/1; on garde ces valeurs sans supposer leur signification.
