@@ -24,8 +24,6 @@ def validate_raw(df):
     return RAW_SCHEMA.validate(df, lazy=True)
 
 
-
-
 # Table propre : mêmes règles, sans "Unnamed: 0", aucune autre colonne, aucune ligne en double
 CLEAN_SCHEMA = pa.DataFrameSchema(
     {col: rule for col, rule in RAW_SCHEMA.columns.items() if col != INDEX_COLUMN},

@@ -5,6 +5,7 @@ from nf1.data import clean, load_raw, split_data
 
 # load_raw
 
+
 def test_load_raw_order():
     cols_age, cols_bin = load_raw()
     assert cols_age == AGE_COLUMNS
@@ -26,6 +27,7 @@ def test_binary_columns():
 
 # clean
 
+
 def test_clean_drops_target_and_index():
     X, _ = clean()
     assert TARGET not in X.columns
@@ -39,6 +41,7 @@ def test_clean_binary_target():
 
 
 # split_data
+
 
 def test_split_disjoint():
     X, y = clean()

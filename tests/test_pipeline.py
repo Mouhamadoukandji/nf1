@@ -21,7 +21,6 @@ def write_excel(df, tmp_path):
     return path
 
 
-
 def test_pipeline_writes_to_tmp_path(tmp_path):
     out = tmp_path / "nf1_clean.parquet"
     clean = run(out_path=out)
@@ -62,7 +61,6 @@ def test_two_runs_identical(tmp_path):
     run(out_path=out_2)
 
     pd.testing.assert_frame_equal(pd.read_parquet(out_1), pd.read_parquet(out_2))
-
 
 
 @pytest.mark.parametrize(
