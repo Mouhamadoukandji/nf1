@@ -20,7 +20,6 @@ def failing_columns(err):
     return set(err.value.failure_cases["column"])
 
 
-
 def test_raw_valid_data_accepted(raw):
     pd.testing.assert_frame_equal(validate_raw(raw), raw)
 
@@ -34,7 +33,6 @@ def test_raw_missing_age_accepted(raw):
 def test_raw_age_bounds_accepted(raw, value):
     raw.loc[0, "Age at First Diagnosis"] = value
     validate_raw(raw)
-
 
 
 @pytest.mark.parametrize(
@@ -86,7 +84,6 @@ def test_raw_lists_all_errors(raw):
     assert failing_columns(err) == {"Age of Mother", TARGET}
 
 
-
 def test_raw_extra_column_rejected(raw):
     with pytest.raises(pe.SchemaErrors):
         validate_raw(raw.assign(extra=1))
@@ -96,7 +93,6 @@ def test_raw_duplicate_index_rejected(raw):
     raw.loc[1, INDEX_COLUMN] = raw.loc[0, INDEX_COLUMN]
     with pytest.raises(pe.SchemaErrors):
         validate_raw(raw)
-
 
 
 def test_clean_valid_data_accepted(clean):
@@ -118,7 +114,9 @@ def test_clean_duplicate_rejected(clean):
         validate_clean(pd.concat([clean, clean.iloc[[0]]], ignore_index=True))
 
 
-@pytest.mark.parametrize("column, bad_value", [("Age of Mother", -5.0), (TARGET, 2), ("Hamartoma", 3)])
+@pytest.mark.parametrize(
+    "column, bad_value", [("Age of Mother", -5.0), (TARGET, 2), ("Hamartoma", 3)]
+)
 def test_clean_out_of_range_rejected(clean, column, bad_value):
     clean.loc[0, column] = bad_value
     with pytest.raises(pe.SchemaErrors) as err:
