@@ -3,10 +3,11 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
-from src.config import cols_age
-from src.data import cols_bin
+from nf1.data import load_raw
 
-# Définition du pipeline de prétraitement
+
+cols_age, cols_bin = load_raw()
+
 prepro = ColumnTransformer([
     ("ages", Pipeline([
         ("imp", SimpleImputer(strategy="median")),
