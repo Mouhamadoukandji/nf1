@@ -11,7 +11,7 @@ def load_raw():
         col for col in df.columns
         if col not in cols_age + ["Case Type", "Unnamed: 0"]
     ]
-    return cols_bin, cols_age
+    return cols_age, cols_bin
 
 # Case Type est déjà codée 0/1; on garde ces valeurs sans supposer leur signification.
 def clean():
