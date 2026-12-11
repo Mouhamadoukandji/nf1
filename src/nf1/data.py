@@ -1,9 +1,9 @@
 import pandas as pd
-from sklearn.model_selection import train_test_split, StratifiedKFold
+from sklearn.model_selection import train_test_split
 
-from src.config import cols_age
+from nf1.config import DATA_RAW, SEED, TEST_SIZE, cols_age
 
-df = pd.read_excel("../data/raw/dataset-uci.xlsx")
+df = pd.read_excel(DATA_RAW)
 
 cols_bin = [
     col for col in df.columns
@@ -16,5 +16,5 @@ X = df.drop(columns=["Case Type", "Unnamed: 0"])
 
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, stratify=y, random_state=42
+    X, y, test_size=TEST_SIZE, stratify=y, random_state=SEED
 )
