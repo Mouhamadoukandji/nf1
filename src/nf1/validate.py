@@ -4,16 +4,17 @@ import pandera.pandas as pa
 
 from nf1.config import AGE_COLUMNS, BINARY_COLUMNS, INDEX_COLUMN, TARGET
 
-# Données brutes, telles qu'elles sortent du fichier Excel : les 20 colonnes attendues
+# Données brutes, telles qu'elles sortent du fichier Excel : les 20 colonnes attendues, aucune autre
 RAW_SCHEMA = pa.DataFrameSchema(
     {
-        INDEX_COLUMN: pa.Column(int),
+        INDEX_COLUMN: pa.Column(int, unique=True),
         TARGET: pa.Column(int, pa.Check.isin([0, 1])),
         # Âges en années, entre 0 et 100 ; une valeur vide est autorisée
         **{col: pa.Column(float, pa.Check.in_range(0, 100), nullable=True) for col in AGE_COLUMNS},
         # Symptômes : 0 (absent) ou 1 (présent)
         **{col: pa.Column(int, pa.Check.isin([0, 1])) for col in BINARY_COLUMNS},
     },
+    strict=True,
     name="nf1_brut",
 )
 
