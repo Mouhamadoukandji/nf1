@@ -1,9 +1,11 @@
 from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
 from nf1.config import AGE_COLUMNS, BINARY_COLUMNS
+
+
 
 prepro = ColumnTransformer([
     ("ages", Pipeline([
