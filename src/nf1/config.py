@@ -39,3 +39,4 @@ FEATURES = AGE_COLUMNS + BINARY_COLUMNS
 MLFLOW_URI = f"sqlite:///{PROJECT_ROOT / 'mlflow.db'}"
 MLFLOW_ARTIFACTS = (PROJECT_ROOT / "mlruns").as_uri()
 MLFLOW_EXPERIMENT = "nf1-case-type"
+MLFLOW_MODEL_NAME = "nf1-classifier"
